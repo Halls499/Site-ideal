@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos - Ideal Design</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1 class="id">IDEAL DESIGN GRÁFICA</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="contatos.html">Contatos</a></li>
+          <li><a href="pedidos.html" class="ativo">Pedidos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="cad">Faça seu pedido</h1>
+      <fieldset>
+        <!-- Aqui o form envia direto para o PHP -->
+       <form id="pedidoForm" action="banco_ideal.php" method="post">
+  <div class="form">
+    <p>Nome do cliente: <input type="text" name="cliente" required></p>
+  </div>
+  <div class="form">
+    <p>E-mail: <input type="email" name="email" required></p>
+  </div>
+  <div class="form">
+    <p>Endereço: <input type="text" name="endereco" required></p>
+  </div>
+  <div class="form">
+    <p>Produto desejado:</p>
+    <select name="fk_produto" required>
+      <option value="">Selecione um produto</option>
+      <option value="1">Adesivo blackout</option>
+      <option value="2">Adesivo impressão</option>
+      <option value="3">Banner personalizado</option>
+      <option value="4">Cardápio plastificado 15x20cm</option>
+      <option value="5">Cardápio PVC 20x30cm</option>
+      <option value="6">Cartão de visita 300g</option>
+      <option value="7">Crachá PVC</option>
+      <option value="8">Panfleto 10x14cm</option>
+    </select>
+  </div>
+  <div class="form">
+    <p>Quantidade: <input type="number" name="quantidade" min="1" value="1" required></p>
+  </div>
+  <div class="form">
+    <p>Forma de pagamento:</p>
+    <div class="pay-options">
+      <label><input type="radio" name="pagamento" value="Cartão" required> Cartão</label>
+      <label><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+      <label><input type="radio" name="pagamento" value="PIX"> PIX</label>
+    </div>
+  </div>
+  <div class="form">
+    <p>Observações:</p>
+    <textarea name="observacoes" rows="4" placeholder="Escreva aqui..."></textarea>
+  </div>
+  <div class="form">
+    <button type="submit" id="button">Enviar Pedido</button>
+  </div>
+</form>
+
+      </fieldset>
+    </main>
+
+    <footer>
+      <p>© 2025 - Ideal Design</p>
+    </footer>
+  </div>
+</body>
+</html>
